@@ -1,0 +1,147 @@
+body {
+    margin: 0;
+    overflow: hidden;
+    background-color: #0d1a2f; /* Fondo azul oscuro */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #fff;
+    text-align: center;
+}
+
+.sky {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2; /* Detrás del texto y las flores */
+}
+
+/* --- ESTRELLAS (sin cambios) --- */
+.stars, .stars2, .stars3 {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    animation: animateStars 100s linear infinite;
+}
+
+.stars {
+    background: radial-gradient(2px 2px at 20px 30px, #eee, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 70px 100px, #eee, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 30px 50px, #eee, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 50px 80px, #eee, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 90px 40px, #eee, rgba(0,0,0,0));
+    background-size: 150px 150px;
+}
+
+.stars2 {
+    background: radial-gradient(2px 2px at 50px 10px, #fff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 100px 60px, #fff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 120px 90px, #fff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 10px 80px, #fff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 80px 20px, #fff, rgba(0,0,0,0));
+    background-size: 200px 200px;
+    animation: animateStars 150s linear infinite;
+}
+
+.stars3 {
+    background: radial-gradient(2px 2px at 30px 120px, #fff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 140px 70px, #fff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 60px 100px, #fff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 110px 30px, #fff, rgba(0,0,0,0));
+    background-size: 180px 180px;
+    animation: animateStars 200s linear infinite;
+}
+
+@keyframes animateStars {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(-200%);
+    }
+}
+/* --- FIN ESTRELLAS --- */
+
+/* --- TEXTO BONITO (sin cambios) --- */
+.beautiful-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: -1; /* Detrás de las flores, pero encima de las estrellas */
+    font-size: 2em;
+    font-weight: bold;
+    color: #ffcc00; /* Color amarillo brillante */
+    text-shadow: 0 0 10px rgba(255, 204, 0, 0.8), 0 0 20px rgba(255, 204, 0, 0.6);
+    line-height: 1.5;
+    animation: fadeInScale 4s ease-out forwards; /* Animación de aparición */
+    opacity: 0; /* Inicialmente invisible */
+    padding: 0 20px; /* Un poco de espacio para el texto */
+    box-sizing: border-box; /* Para que el padding no afecte el ancho total */
+}
+
+.beautiful-text p:first-child {
+    animation-delay: 0.5s; /* Retraso para el primer párrafo */
+}
+
+.beautiful-text p:last-child {
+    animation-delay: 1.5s; /* Retraso para el segundo párrafo */
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -40%) scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+/* --- FIN TEXTO BONITO --- */
+
+/* --- CONTENEDOR DE LA IMAGEN DE FLORES --- */
+.bouquet-container {
+    position: absolute;
+    bottom: -10%; /* Ajustado para que las flores salgan desde un poco más abajo */
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1; /* Encima de todo lo demás */
+    width: 300px; /* Ancho para la imagen de las flores */
+    height: auto;
+}
+
+.animated-flowers {
+    width: 100%; /* La imagen ocupará el ancho del contenedor */
+    height: auto;
+    display: block; /* Para eliminar cualquier espacio extra */
+    animation: floatAndBloom 8s ease-in-out infinite alternate; /* Nueva animación */
+    transform-origin: bottom center; /* El punto de pivote para la animación */
+    filter: drop-shadow(0 10px 20px rgba(0,0,0,0.5)); /* Sombra para dar profundidad */
+}
+
+/* Animación para la imagen de las flores */
+@keyframes floatAndBloom {
+    0% {
+        transform: translateY(0px) scale(1) rotate(0deg);
+        filter: brightness(1);
+    }
+    25% {
+        transform: translateY(-15px) scale(1.02) rotate(3deg);
+        filter: brightness(1.1);
+    }
+    50% {
+        transform: translateY(-30px) scale(1.05) rotate(-3deg); /* Sube un poco más y escala */
+        filter: brightness(1.2); /* Un poco más de brillo en el punto más alto */
+    }
+    75% {
+        transform: translateY(-15px) scale(1.02) rotate(3deg);
+        filter: brightness(1.1);
+    }
+    100% {
+        transform: translateY(0px) scale(1) rotate(0deg);
+        filter: brightness(1);
+    }
+}
